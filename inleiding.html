@@ -1,0 +1,1352 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Stapsgewijze inleiding tot het webframework [Spring MVC]">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-springmvc-sept-2026/inleiding.html">
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="controllers-acties-routing.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>1. Inleiding - Stapsgewijze inleiding tot het webframework [Spring MVC]</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Stapsgewijze inleiding tot het webframework [Spring MVC]";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-inleiding" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Stapsgewijze inleiding tot het webframework [Spring MVC]" class="md-header__button md-logo" aria-label="Stapsgewijze inleiding tot het webframework [Spring MVC]" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Stapsgewijze inleiding tot het webframework [Spring MVC]
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Inleiding
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-springmvc-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Stapsgewijze inleiding tot het webframework [Spring MVC]" class="md-nav__button md-logo" aria-label="Stapsgewijze inleiding tot het webframework [Spring MVC]" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Stapsgewijze inleiding tot het webframework [Spring MVC]
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-springmvc-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="inleiding.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-de-rol-van-spring-mvc-in-een-webapplicatie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. De rol van Spring MVC in een webapplicatie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-gebruikte-hulpmiddelen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Gebruikte hulpmiddelen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-de-casus-uitvoeren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. De casus uitvoeren
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-voorbeelden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. Voorbeelden
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-inhoud-van-het-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5. Inhoud van het document
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="controllers-acties-routing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Controllers, acties, routing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="het-model-van-de-actie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Het model van de actie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-view-en-zijn-model.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. De view en zijn model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="internationalisering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Internationalisering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gegevensscopes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Gegevensscopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-levenscyclus-van-een-verzoek.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. De levenscyclus van een verzoek
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="authenticatie-en-autorisatie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Authenticatie en autorisatie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gelaagde-architectuur-en-gegevenstoegang.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Gelaagde architectuur en gegevenstoegang
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tussentijdse-conclusie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Tussentijdse conclusie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="casus-de-applicatie-rdvmedecins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Casus: de applicatie RdvMedecins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conclusie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Conclusie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bijlagen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Bijlagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="1-inleiding">1. <span style="color: #2e74b5">Inleiding</span></h1>
+<p>De pdf van het document staat |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQDg_8BaxASPT4C-1y-bUPAZATclHn8PuTbLoDJh85eSyws?e=dEQ1PL">HIER</a>|.</p>
+<p>De code van het document staat |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQBkyauUgAEaQaqP69dIhlkQAVCCASNpWs4atC03T3xcAiU?e=cCAypN">HIER</a>|.</p>
+<p>Dit document is een product van Claude, de AI van Anthropic. Het volgt op het document <a href="https://stahe.github.io/nl-aspnetcoremvc-sept-2026/"><u><span style="color: #0563c1">„Stapsgewijze inleiding tot het webframework [ASP.NET Core MVC]</span></u></a>” (2026), dat zelf volgde op het document <a href="https://stahe.github.io/nl-nestjs-html-sept-2026/"><u><span style="color: #0563c1">„Stapsgewijze inleiding tot het webframework [NestJS]”</span></u></a> (2026). Dit document stemt de cursus <em>[ASP.NET Core MVC]</em> af op de <em>[Java]</em>-omgeving:</p>
+<ul>
+<li>het <em>[ASP.NET Core MVC]</em>-framework en de taal <em>[C#]</em> worden vervangen door het <em>[Spring MVC]</em>-framework, samen met <em>[Spring Boot]</em> 4, en de taal <em>[Java]</em> 21;</li>
+<li>de <em>[Razor]</em>-views worden vervangen door <em>[Thymeleaf]</em>-views;</li>
+<li>de ORM <em>[Entity Framework Core]</em> wordt vervangen door <em>[Spring Data JPA]</em> en de ORM <em>[Hibernate]</em>, nog steeds op basis van <em>[MySQL]</em>.</li>
+</ul>
+<p>De cursus volgt nauwgezet de opbouw van de cursus <em>[ASP.NET Core MVC]</em>: eerst tal van kleine projecten, elk gericht op één concept, gevolgd door een uitgebreide casus (een webapplicatie voor het plannen van afspraken bij een medische praktijk) waarvan alle bestanden volledig van commentaar zijn voorzien. De voorbeelden hebben dezelfde nummers en behandelen dezelfde onderwerpen als in de cursus <em>[ASP.NET Core MVC]</em>: wie die cursus kent, kan de twee frameworks voorbeeld voor voorbeeld vergelijken. Dat is echter niet nodig: dit document is zelfstandig leesbaar en veronderstelt geen voorkennis van <em>[ASP.NET]</em>, en evenmin van <em>[Spring]</em>. De enige vereisten zijn een basiskennis van webprogrammeren (het HTTP-protocol, de taal HTML) en van de taal <em>[Java]</em>.</p>
+<h2 id="11-de-rol-van-spring-mvc-in-een-webapplicatie">1.1. <span style="color: #2e74b5">De rol van Spring MVC in een webapplicatie</span></h2>
+<p>Een webapplicatie wordt vaak in lagen opgebouwd, waarbij elke laag alleen communiceert met de aangrenzende lagen:</p>
+<p><img src="images/10000000000003D40000014AB09B8586.png" width="597" height="201" style="width:15.806cm;height:5.322cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003D40000014AB09B8586.png" /></p>
+<ul>
+<li>de weblaag ontvangt HTTP-verzoeken van de browser en stuurt er HTML-pagina&#x27;s op terug. <em>[Spring MVC]</em> helpt ons deze laag te schrijven;</li>
+<li>de bedrijfslaag bevat de bedrijfsregels van de applicatie (bijvoorbeeld „een patiënt kan maar één toekomstige afspraak hebben”). Deze laag weet niets van het web: ze zou net zo goed een opdrachtregelapplicatie kunnen bedienen;</li>
+<li>de gegevenstoegangslaag (de <em>[DAO]</em>-laag, van <em>[Data Access Object]</em>) leest uit de database en schrijft ernaar. We gebruiken <em>[Spring Data JPA]</em>, dat berust op ORM en <em>[Hibernate]</em> (<em>[Object Relational Mapper]</em>) om de rijen van de tabellen te koppelen aan objecten in <em>[Java]</em>.</li>
+</ul>
+<p>De weblaag zelf volgt het <em>[MVC]</em> -model (<em>[Model – View – Controller]</em>):</p>
+<ul>
+<li>de controller (C) is een klasse waarvan de methoden, <strong>acties</strong> genoemd, elk een bepaald type verzoek afhandelen (bijvoorbeeld <strong><em>[GET /schedule]</em></strong>). Een actie leest de aanvraagparameters, roept de bedrijfslaag aan en kiest vervolgens de weer te geven view;</li>
+<li>het model (M) is de verzameling gegevens die de actie aan de view doorgeeft;</li>
+<li>de view (V) is een bestand van het type <em>[Thymeleaf]</em> (met de extensie <strong><em>[.html]</em></strong>): een HTML-pagina waarin bepaalde tags attributen hebben, <strong><em>[th:...]</em></strong> (<strong><em>[th:text]</em></strong>, <strong><em>[th:each]</em></strong>...), die de engine <em>[Thymeleaf]</em> vervangt door gegevens uit het model.</li>
+</ul>
+<p>De verwerking van een verzoek volgt de genummerde stappen in het diagram:</p>
+<ul>
+<li>1: de browser stuurt een HTTP-verzoek, bijvoorbeeld <strong><em>[GET /schedule?doctorId=1&amp;day=2026-09-24]</em></strong>;</li>
+<li>2: de webserver <em>[Tomcat]</em>, die door <em>[Spring Boot]</em> in de applicatie is ingebed, ontvangt het verzoek. Het verzoek doorloopt een reeks <strong>filters</strong> (cookies lezen, authenticatie enzovoort) en bereikt dan <strong><em>[DispatcherServlet]</em></strong>, het enige toegangspunt van <em>[Spring MVC]</em>, dat de actie kiest die dit verzoek moet afhandelen: dit is de <strong>routing</strong>. Voordat het verzoek de actie bereikt, kan het nog langs <strong>interceptors</strong>komen, die we in latere hoofdstukken behandelen;</li>
+<li>3: de actie vraagt de bedrijfslaag om de gegevens die ze nodig heeft; indien nodig neemt de bedrijfslaag contact op met de <em>[DAO]</em>-laag, die de database <em>[MySQL]</em> in SQL bevraagt;</li>
+<li>4: de actie bouwt het viewmodel M op en wijst de view aan die het moet weergeven;</li>
+<li>5: de view-engine <em>[Thymeleaf]</em> genereert de HTML-pagina, die <em>[Spring MVC]</em> naar de browser terugstuurt.</li>
+</ul>
+<p><em>[Spring]</em> is het meest gebruikte framework ter wereld (<em>[Java])</em> voor het ontwikkelen van bedrijfsapplicaties. Het is gratis en open source en werkt overal waar <em>[Java]</em> (<em>[Windows]</em>, <em>[Linux]</em>, <em>[macOS]</em>) werkt. <em>[Spring MVC]</em> is de webcomponent; <em>[Spring Boot]</em> is een laag eromheen die de hele opzet automatisch configureert (webserver, JSON-conversie, view-engine, gegevenstoegang enzovoort) op basis van de bibliotheken die in het project aanwezig zijn, en die de applicatie tot een gewoon <em>[Java]</em>-programma maakt, gestart door een methode <strong><em>[main]</em></strong>. <em>[Spring MVC]</em> kan servers bouwen die JSON teruggeven aan een <em>[JavaScript]</em>-client (<em>[Angular]</em>, <em>[React]</em>, <em>[Flutter]</em>...), maar ook traditionele webapplicaties, waarbij de server de HTML-pagina&#x27;s genereert en de browser ze alleen weergeeft. Dit document concentreert zich op dat laatste gebruik. Net als <em>[ASP.NET Core]</em> <em>[Spring]</em> berust het op twee ideeën: <strong>annotaties</strong> (<strong><em>[@GetMapping]</em></strong>, <strong><em>[@RequestMapping]</em></strong>, <strong><em>[@PreAuthorize]</em></strong>...) beschrijven de rol van klassen en methoden, en <strong>dependency injection</strong> levert elk object de afhankelijkheden die het nodig heeft. <em>[Spring]</em> is in feite een van de frameworks die dit tweede idee hebben gepopulariseerd.</p>
+<h2 id="12-gebruikte-hulpmiddelen">1.2. <span style="color: #2e74b5">Gebruikte hulpmiddelen</span></h2>
+<p>De voorbeelden zijn geschreven en getest met de volgende hulpmiddelen (de installatie ervan wordt beschreven in de bijlage):</p>
+<ul>
+<li><em>[JDK]</em> 21 (<em>[Java Development Kit]</em>), met de compiler <strong><em>[javac]</em></strong> en de virtuele machine <strong><em>[java]</em></strong>. <em>[Java]</em> 21 is een LTS-versie (long-term support);</li>
+<li>de buildtool <em>[Maven]</em> 3.9.11, die niet geïnstalleerd hoeft te worden: elk project bevat een <strong>Maven Wrapper</strong> (de scripts <strong><em>[mvnw]</em></strong> en <strong><em>[mvnw.cmd]</em></strong>), die bij het eerste gebruik automatisch de juiste versie van <em>[Maven]</em> downloadt;</li>
+<li>de editor <em>[Visual Studio Code]</em>, samen met de extensies <em>[Extension Pack for Java]</em> en <em>[Spring Boot Extension Pack]</em> ;</li>
+<li>een recente browser (<em>[Chrome]</em>, <em>[Firefox]</em>, <em>[Edge]</em>);</li>
+<li>het opdrachtregelprogramma <em>[curl]</em>, dat de ruwe HTTP-antwoorden weergeeft (het wordt meegeleverd met <em>[Windows]</em> 10 en 11);</li>
+<li>het DBMS <em>[MySQL]</em> (of <em>[MariaDB]</em>), bijvoorbeeld dat van <em>[Laragon]</em> onder <em>[Windows]</em>, vanaf het hoofdstuk over gegevenstoegang en voor de casus.</li>
+</ul>
+<p>In tegenstelling tot de SDK en <em>[.NET]</em>, die <em>[ASP.NET Core]</em> bevatten, bevat de <em>[JDK]</em> niet <em>[Spring]</em>: het framework is een verzameling bibliotheken die <em>[Maven]</em> tijdens de eerste compilatie downloadt van de centrale repository <em>[Maven Central]</em> (u moet die dag dus met internet verbonden zijn) en daarna opslaat in een lokale map (<strong><em>[.m2]</em></strong> in de thuismap van de gebruiker). Deze bibliotheken zijn gegroepeerd in <strong>starters</strong>: een starter is één afhankelijkheid die alles levert wat voor een bepaalde functionaliteit nodig is. Alle voorbeelden gebruiken <strong><em>[spring-boot-starter-webmvc]</em></strong> (<em>[Spring MVC]</em> en de server <em>[Tomcat]</em>); daarnaast zijn er <strong><em>[spring-boot-starter-validation]</em></strong> (gegevensvalidatie, vanaf hoofdstuk 3), <strong><em>[spring-boot-starter-thymeleaf]</em></strong> (views, vanaf hoofdstuk 4), <strong><em>[spring-boot-starter-security-oauth2-resource-server]</em></strong> (<em>[Spring Security]</em> en de JWT-tokens, in hoofdstuk 8), <strong><em>[spring-boot-starter-data-jpa]</em></strong> en de driver <strong><em>[mysql-connector-j]</em></strong> (databasetoegang, in hoofdstuk 9). De gebruikte versies zijn die van <em>[Spring Boot]</em> 4.1.1: <em>[Spring Framework]</em> 7.0.9, <em>[Spring Security]</em> 7.1.1, <em>[Hibernate]</em> 7.4.5, <em>[Thymeleaf]</em> 3.1.5, <em>[Jackson]</em> 3 (JSON-conversie) en <em>[Tomcat]</em> 11.</p>
+<h2 id="13-de-casus-uitvoeren">1.3. <span style="color: #2e74b5">De casus uitvoeren</span></h2>
+<p><strong>Opmerking van de beoordelaar</strong>: ik raad de lezer aan de casus meteen uit te voeren zoals hieronder beschreven. Zodra u de rol van deze agendaapplicatie voor afspraken goed begrijpt, vraagt u uw favoriete AI de applicatie als volgt aan te passen: voortaan kan elke arts:</p>
+<ul>
+<li>zelf zijn afspraakslots tussen twee data instellen. Zo kan hij zijn agenda naar behoefte aanpassen;</li>
+<li>bepaalde tijdsloten voor een bepaalde dag uit de agenda verwijderen, bijvoorbeeld als hij om persoonlijke redenen niet beschikbaar is;</li>
+</ul>
+<p>De wijziging is niet eenvoudig, omdat ze een aanpassing van de databasestructuur met zich meebrengt. Vraag de AI om u de nieuwe code van de applicatie en het SQL-script voor het aanmaken van de nieuwe database te geven. Daarvoor moet u hem het ZIP-bestand met het volledige project en het SQL-script van de oude database geven.</p>
+<p>Ook heb ik de door <strong>Claude</strong> gemaakte cursus niet nagelezen. Hij had al twee perfecte cursussen geproduceerd: [NestJS] en [ASP.NET Core MVC]. Ik ging ervan uit dat dat voor deze cursus ook zou gelden. Als u iets niet begrijpt, is de oplossing altijd dezelfde: vraag uw favoriete AI om uit te leggen wat u niet begrijpt. <strong>Claude</strong> is hier bijvoorbeeld heel goed in. Mogelijk moet u het voorbeeld dat u niet begrijpt naar hem „uploaden”.</p>
+<p><strong>Einde van de opmerking</strong>.</p>
+<p>De casus aan het einde van dit document is een volledige applicatie. Lezers zullen deze waarschijnlijk in werking willen zien voordat ze zich in de details van het framework verdiepen: zo voert u hem uit. Hij staat in de map <strong><em>[rdvmedecins2-spring-mvc]</em></strong>, naast de map <strong><em>[examples]</em></strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>springmvc-sept-2026/
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>├── examples/
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>└── rdvmedecins2-spring-mvc/
+</code></pre></div></td></tr></table></div>
+<p>U moet <em>[JDK]</em> 21, <em>[Visual Studio Code],</em> en <em>[MySQL]</em> hebben geïnstalleerd (zie de bijlagen). <em>[Maven]</em> hoeft niet geïnstalleerd te zijn. Vervolgens:</p>
+<ul>
+<li><strong>Maak de database</strong> <strong><em>[dbrdvmedecins2]</em></strong> <strong>aan</strong> door het script <strong><em>[rdvmedecins2-spring-mvc/database/dbrdvmedecins2.sql]</em></strong> uit te voeren. Open met <em>[Laragon]</em> het hulpmiddel <em>[HeidiSQL]</em> (knop Database) en voer het script uit via het menu Bestand / SQL uitvoeren. Op de opdrachtregel, vanuit de map <strong><em>[rdvmedecins2-spring-mvc]</em></strong>:</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>mysql -u root &lt; database/dbrdvmedecins2.sql
+</code></pre></div></td></tr></table></div>
+<ul>
+<li><strong>Controleer de verbinding met de database</strong>. De applicatie maakt verbinding met <em>[MySQL]</em> op <strong><em>[localhost]</em></strong>, poort 3306, met de gebruiker <strong><em>[root]</em></strong> <strong>zonder wachtwoord</strong> (de standaardinstellingen van <em>[Laragon]</em>). Als uw account <strong><em>[root]</em></strong> een wachtwoord heeft, voert u dit in het bestand <strong><em>[src/main/resources/application.properties]</em></strong> van de applicatie in, op de regel <strong><em>[spring.datasource.password=]</em></strong> (bijvoorbeeld <strong><em>[spring.datasource.password=myPassword]</em></strong>). Om te voorkomen dat u een wachtwoord in een projectbestand schrijft, kunt u het ook opgeven in de omgevingsvariabele <strong><em>[SPRING_DATASOURCE_PASSWORD]</em></strong>, die voorrang heeft op het bestand: <strong><em>[set SPRING_DATASOURCE_PASSWORD=myPassword]</em></strong> onder <em>[Windows]</em> (opdrachtprompt), <strong><em>[export SPRING_DATASOURCE_PASSWORD=myPassword]</em></strong> onder <em>[Linux]</em> en <em>[macOS]</em>;</li>
+<li><strong>open de map</strong> <strong><em>[rdvmedecins2-spring-mvc]</em></strong> in <em>[Visual Studio Code]</em> (menu Bestand / Map openen) en open vervolgens een terminal (menu Terminal / Nieuwe terminal);</li>
+<li><strong>start de applicatie</strong> onder <em>[Linux]</em> en <em>[macOS]</em>:</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>./mvnw spring-boot:run
+</code></pre></div></td></tr></table></div>
+<p>en onder <em>[Windows]</em>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>mvnw spring-boot:run
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Bij de eerste keer starten downloadt de Maven Wrapper <em>[Maven]</em>, waarna <em>[Maven]</em> de bibliotheken van de applicatie downloadt, wat enkele minuten duurt. Vervolgens wordt de applicatie gecompileerd en gestart. De console toont de banner van <em>[Spring Boot]</em>, gevolgd door de opstartberichten (hier alleen de belangrijkste):</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-4-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-4-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-4-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-4-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-4-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-4-10">10</a></span>
+<span class="normal"><a href="#__codelineno-4-11">11</a></span>
+<span class="normal"><a href="#__codelineno-4-12">12</a></span>
+<span class="normal"><a href="#__codelineno-4-13">13</a></span>
+<span class="normal"><a href="#__codelineno-4-14">14</a></span>
+<span class="normal"><a href="#__codelineno-4-15">15</a></span>
+<span class="normal"><a href="#__codelineno-4-16">16</a></span>
+<span class="normal"><a href="#__codelineno-4-17">17</a></span>
+<span class="normal"><a href="#__codelineno-4-18">18</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>  .   ____          _            __ _ _
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a> /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a>( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a> \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a>  '  |____| .__|_| |_|_| |_\__, | / / / /
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a> =========|_|==============|___/=/_/_/_/
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a> :: Spring Boot ::                (v4.1.1)
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a>... INFO ... rdvmedecins.RdvMedecinsApplication : Starting RdvMedecinsApplication using Java 21.0.10 ...
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a>... INFO ... rdvmedecins.RdvMedecinsApplication : The following 1 profile is active: "dev"
+<a id="__codelineno-4-12" name="__codelineno-4-12"></a>... INFO ... o.s.boot.tomcat.TomcatWebServer    : Tomcat initialized with port 8081 (http)
+<a id="__codelineno-4-13" name="__codelineno-4-13"></a>... INFO ... org.hibernate.orm.core              : HHH000001: Hibernate ORM core version 7.4.5.Final
+<a id="__codelineno-4-14" name="__codelineno-4-14"></a>... INFO ... com.zaxxer.hikari.HikariDataSource : HikariPool-1 - Start completed.
+<a id="__codelineno-4-15" name="__codelineno-4-15"></a>Hibernate: select d1_0.id,d1_0.first_name,d1_0.last_name,d1_0.title,u1_0.id,... from doctors d1_0 ...
+<a id="__codelineno-4-16" name="__codelineno-4-16"></a>Hibernate: select c1_0.id,c1_0.first_name,c1_0.last_name,c1_0.title,u1_0.id,... from clients c1_0 ...
+<a id="__codelineno-4-17" name="__codelineno-4-17"></a>... INFO ... o.s.boot.tomcat.TomcatWebServer    : Tomcat started on port 8081 (http) with context path '/'
+<a id="__codelineno-4-18" name="__codelineno-4-18"></a>... INFO ... rdvmedecins.RdvMedecinsApplication : Started RdvMedecinsApplication in 5.307 seconds (process running for 5.807)
+</code></pre></div></td></tr></table></div>
+<p>Elke regel begint met de datum en het tijdstip (hier vervangen door <strong><em>[...]</em></strong>), gevolgd door het berichtniveau (<strong><em>[INFO]</em></strong>, <strong><em>[WARN]</em></strong>, <strong><em>[ERROR]</em></strong>), het procesnummer en de threadnaam (eveneens vervangen door <strong><em>[...]</em></strong>) en ten slotte de afgekorte naam van de klasse die het bericht schrijft. De berichten laten zien dat de applicatie draait in het profiel <strong><em>[dev]</em></strong> (een verzameling instellingen voor de ontwikkeling, die onder meer de SQL-opdrachten weergeeft), dat de server <em>[Tomcat]</em> luistert op poort 8081, dat de verbinding met de database is gelukt (de verbindingspool <em>[HikariCP]</em> is gereed) en dat de applicatie de lijst met artsen en clients al heeft gelezen (de twee SQL-opdrachten). Bij <em>[MariaDB]</em> toont <em>[Hibernate]</em> bovendien een waarschuwing <strong><em>[HHH000511]</em></strong>, die geen gevolgen heeft;</p>
+<ul>
+<li><strong>open de URL</strong> <strong><em>[http://localhost:8081]</em></strong> in een browser:</li>
+</ul>
+<p><img src="images/10000000000003EA000003B4542226F4.png" width="605" height="572" style="width:16cm;height:15.138cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003EA000003B4542226F4.png" /></p>
+<ul>
+<li>Log in met een van de demoaccounts, waarvan het wachtwoord gelijk is aan de gebruikersnaam: <strong><em>[admin]</em></strong> (beheerder), <strong><em>[pelissier]</em></strong>, <strong><em>[tatou]</em></strong>, <strong><em>[dupont]</em></strong> (artsen), <strong><em>[martin]</em></strong>, <strong><em>[durand]</em></strong>, <strong><em>[bistrou]</em></strong>, <strong><em>[german]</em></strong> (patiënten). U moet ook de tekens uit de afbeelding invoeren, in hoofdletters of kleine letters.</li>
+</ul>
+<p>Bij het opstarten leest de applicatie de database: als <em>[MySQL]</em> niet bereikbaar is, stopt de applicatie meteen en toont de console de reden. Bij de melding <strong><em>[Communications link failure]</em></strong> (of <strong><em>[Connection refused]</em></strong>) is <em>[MySQL]</em> niet gestart; bij <strong><em>[Access denied for user &#x27;root&#x27;@&#x27;localhost&#x27;]</em></strong> is het wachtwoord onjuist; bij <strong><em>[Unknown database &#x27;dbrdvmedecins2&#x27;]</em></strong> is het SQL-script niet uitgevoerd; bij <strong><em>[Port 8081 was already in use]</em></strong> is poort 8081 al in gebruik (bijvoorbeeld door de versie <em>[ASP.NET Core]</em> van de applicatie); bij <strong><em>[release version 21 not supported]</em></strong> (of <strong><em>[invalid target release: 21]</em></strong>) is de geïnstalleerde <em>[JDK]</em> ouder dan versie 21. Het bestand <strong><em>[README.md]</em></strong> van de applicatie beschrijft andere gevallen. Stop de applicatie met <strong><em>[Ctrl-C]</em></strong> in de terminal.</p>
+<p>Het laatste hoofdstuk van het document legt uit hoe u de applicatie gebruikt en bespreekt vervolgens elk bestand ervan.</p>
+<h2 id="14-voorbeelden">1.4. <span style="color: #2e74b5">Voorbeelden</span></h2>
+<p>De voorbeelden staan in de map <strong><em>[examples]</em></strong>, met één submap per voorbeeld:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-5-10">10</a></span>
+<span class="normal"><a href="#__codelineno-5-11">11</a></span>
+<span class="normal"><a href="#__codelineno-5-12">12</a></span>
+<span class="normal"><a href="#__codelineno-5-13">13</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>examples/
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>├── .mvn/
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a>│   └── wrapper/
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a>│       └── maven-wrapper.properties
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a>├── 01-structure/
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a>├── 02-routing/
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a>├── ...
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a>├── 28-layers/
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a>├── common/
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a>│   └── bootstrap/
+<a id="__codelineno-5-11" name="__codelineno-5-11"></a>├── mvnw
+<a id="__codelineno-5-12" name="__codelineno-5-12"></a>├── mvnw.cmd
+<a id="__codelineno-5-13" name="__codelineno-5-13"></a>└── pom.xml
+</code></pre></div></td></tr></table></div>
+<p>Elk voorbeeld is een <em>[Maven]</em> <strong>-project</strong> dat zelfstandig kan worden gecompileerd en uitgevoerd. Een <em>[Maven]</em>-project wordt beschreven door een bestand <strong><em>[pom.xml]</em></strong> (<em>[Project Object Model]</em>): de identiteit van het project, de bibliotheken waarvan het afhankelijk is (de <strong>afhankelijkheden</strong>) en hoe het wordt gebouwd. De 28 projecten zijn <strong>modules</strong> van een bovenliggend project, beschreven door het bestand <strong><em>[examples/pom.xml]</em></strong>. De scripts <strong><em>[mvnw]</em></strong> (<em>[Linux]</em>, <em>[macOS]</em>) en <strong><em>[mvnw.cmd]</em></strong> (<em>[Windows]</em>) vormen de Maven Wrapper; het bestand <strong><em>[.mvn/wrapper/maven-wrapper.properties]</em></strong> geeft de versie van <em>[Maven]</em> aan die moet worden gedownload (3.9.11).</p>
+<p>De map <strong><em>[common/bootstrap]</em></strong> bevat de CSS- en <em>[Bootstrap]</em>-frameworks, die worden gedeeld door de voorbeelden die hun pagina&#x27;s opmaken (vanaf voorbeeld 15).</p>
+<p>Elk voorbeeld heeft de standaardstructuur van een <em>[Maven]</em>-project:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span>
+<span class="normal"><a href="#__codelineno-6-11">11</a></span>
+<span class="normal"><a href="#__codelineno-6-12">12</a></span>
+<span class="normal"><a href="#__codelineno-6-13">13</a></span>
+<span class="normal"><a href="#__codelineno-6-14">14</a></span>
+<span class="normal"><a href="#__codelineno-6-15">15</a></span>
+<span class="normal"><a href="#__codelineno-6-16">16</a></span>
+<span class="normal"><a href="#__codelineno-6-17">17</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>13-first-view/
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>├── src/
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>│   └── main/
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>│       ├── java/
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a>│       │   └── example13/
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a>│       │       ├── controllers/
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a>│       │       │   └── ViewsController.java
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a>│       │       ├── models/
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a>│       │       │   └── PageModel.java
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a>│       │       └── Example13Application.java
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a>│       └── resources/
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a>│           ├── templates/
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a>│           │   └── views/
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a>│           │       ├── index.html
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a>│           │       └── unknown.html
+<a id="__codelineno-6-16" name="__codelineno-6-16"></a>│           └── application.properties
+<a id="__codelineno-6-17" name="__codelineno-6-17"></a>└── pom.xml
+</code></pre></div></td></tr></table></div>
+<ul>
+<li><strong><em>[src/main/java]</em></strong>: de <em>[Java]</em>-code, georganiseerd in <strong>packages</strong> (de mappen <strong><em>[example13]</em></strong>, <strong><em>[example13/controllers]</em></strong>...). Een <em>[Java]</em> -package fungeert als een naamruimte, zoals in <em>[C#]</em>; de naam van een package weerspiegelt het pad naar de bijbehorende map (<strong><em>[example13.controllers]</em></strong>);</li>
+<li><strong><em>[Example13Application.java]</em></strong>: de startklasse van de applicatie, die de methode <strong><em>[main]</em></strong> bevat (zie voorbeeld 01);</li>
+<li><strong><em>[controllers]</em></strong>: de controllers;</li>
+<li><strong><em>[models]</em></strong>: de klassen die de modellen beschrijven (acties en views);</li>
+<li><strong><em>[src/main/resources]</em></strong>: bestanden die geen deel uitmaken van de <em>[Java]</em>-code;</li>
+<li><strong><em>[templates]</em></strong>: de <em>[Thymeleaf]</em> -views (vanaf hoofdstuk 4);</li>
+<li><strong><em>[application.properties]</em></strong>: de configuratie van de applicatie (luisterpoort en later de databaseverbinding enzovoort);</li>
+<li><strong><em>[pom.xml]</em></strong>: het projectbestand, dat beschrijft hoe de applicatie wordt gebouwd.</li>
+</ul>
+<p>Tijdens de compilatie maakt <em>[Maven]</em> in elk voorbeeld een map <strong><em>[target]</em></strong> aan waarin de gecompileerde klassen worden opgeslagen; deze map kan veilig worden verwijderd.</p>
+<p>Om een voorbeeld uit te voeren opent u een terminal in de map van het voorbeeld (in <em>[Visual Studio Code]</em>: klik met de rechtermuisknop op de map van het voorbeeld en kies „Openen in de geïntegreerde terminal”) en typt u het volgende onder <em>[Linux]</em> en <em>[macOS]</em>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>../mvnw spring-boot:run
+</code></pre></div></td></tr></table></div>
+<p>en onder <em>[Windows]</em>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a>..\mvnw spring-boot:run
+</code></pre></div></td></tr></table></div>
+<p>De Maven Wrapper staat in de map <strong><em>[examples]</em></strong>, de bovenliggende map van de map van het voorbeeld: vandaar <strong><em>[../]</em></strong> (of <strong><em>[..\]</em></strong>). De opdracht <strong><em>[spring-boot:run]</em></strong> compileert het voorbeeld (in de map <strong><em>[target]</em></strong>) en start vervolgens de applicatie. Alle voorbeelden luisteren op poort 5000: er kan er dus maar één tegelijk draaien. Stop de server met <strong><em>[Ctrl-C]</em></strong> in de terminal. U kunt ook alle voorbeelden tegelijk compileren vanuit de map <strong><em>[examples]</em></strong> om te controleren of de installatie compleet is:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>./mvnw compile
+</code></pre></div></td></tr></table></div>
+<p>(<strong><em>[mvnw compile]</em></strong> onder <em>[Windows]</em>).</p>
+<p>Wanneer u de map <strong><em>[examples]</em></strong> opent in <em>[Visual Studio Code]</em>, vindt de extensie <em>[Extension Pack for Java]</em> het bovenliggende bestand <strong><em>[pom.xml]</em></strong> en importeert alle modules (ze verschijnen in het paneel „Java Projects”): u hebt dan syntaxiskleuring, codevoltooiing en foutmeldingen in elk bestand. Met de standaardinstellingen compileert de extensie ook elk <strong><em>[.java]</em></strong>-bestand zodra u het opslaat. De extensie <em>[Spring Boot Extension Pack]</em> voegt een paneel „Spring Boot Dashboard” toe, dat de gevonden applicaties weergeeft en waarmee u ze kunt starten of stoppen zonder de terminal (het exacte uiterlijk van deze panelen hangt af van de versie van de extensies). Ten slotte zijn alle voorbeelden afhankelijk van <em>[Spring Boot DevTools]</em> (zie hieronder): een draaiende applicatie herstart automatisch, binnen een à twee seconden, zodra een van de klassen opnieuw is gecompileerd. Met <em>[Visual Studio Code]</em>volstaat het dus in principe een gewijzigd bestand op te slaan om de wijziging door de applicatie te laten verwerken.</p>
+<p>Het bestand <strong><em>[pom.xml]</em></strong> van het bovenliggende project <strong><em>[examples/pom.xml]</em></strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-10-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-10-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-10-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-10-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-10-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-10-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-10-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-10-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-10-10">10</a></span>
+<span class="normal"><a href="#__codelineno-10-11">11</a></span>
+<span class="normal"><a href="#__codelineno-10-12">12</a></span>
+<span class="normal"><a href="#__codelineno-10-13">13</a></span>
+<span class="normal"><a href="#__codelineno-10-14">14</a></span>
+<span class="normal"><a href="#__codelineno-10-15">15</a></span>
+<span class="normal"><a href="#__codelineno-10-16">16</a></span>
+<span class="normal"><a href="#__codelineno-10-17">17</a></span>
+<span class="normal"><a href="#__codelineno-10-18">18</a></span>
+<span class="normal"><a href="#__codelineno-10-19">19</a></span>
+<span class="normal"><a href="#__codelineno-10-20">20</a></span>
+<span class="normal"><a href="#__codelineno-10-21">21</a></span>
+<span class="normal"><a href="#__codelineno-10-22">22</a></span>
+<span class="normal"><a href="#__codelineno-10-23">23</a></span>
+<span class="normal"><a href="#__codelineno-10-24">24</a></span>
+<span class="normal"><a href="#__codelineno-10-25">25</a></span>
+<span class="normal"><a href="#__codelineno-10-26">26</a></span>
+<span class="normal"><a href="#__codelineno-10-27">27</a></span>
+<span class="normal"><a href="#__codelineno-10-28">28</a></span>
+<span class="normal"><a href="#__codelineno-10-29">29</a></span>
+<span class="normal"><a href="#__codelineno-10-30">30</a></span>
+<span class="normal"><a href="#__codelineno-10-31">31</a></span>
+<span class="normal"><a href="#__codelineno-10-32">32</a></span>
+<span class="normal"><a href="#__codelineno-10-33">33</a></span>
+<span class="normal"><a href="#__codelineno-10-34">34</a></span>
+<span class="normal"><a href="#__codelineno-10-35">35</a></span>
+<span class="normal"><a href="#__codelineno-10-36">36</a></span>
+<span class="normal"><a href="#__codelineno-10-37">37</a></span>
+<span class="normal"><a href="#__codelineno-10-38">38</a></span>
+<span class="normal"><a href="#__codelineno-10-39">39</a></span>
+<span class="normal"><a href="#__codelineno-10-40">40</a></span>
+<span class="normal"><a href="#__codelineno-10-41">41</a></span>
+<span class="normal"><a href="#__codelineno-10-42">42</a></span>
+<span class="normal"><a href="#__codelineno-10-43">43</a></span>
+<span class="normal"><a href="#__codelineno-10-44">44</a></span>
+<span class="normal"><a href="#__codelineno-10-45">45</a></span>
+<span class="normal"><a href="#__codelineno-10-46">46</a></span>
+<span class="normal"><a href="#__codelineno-10-47">47</a></span>
+<span class="normal"><a href="#__codelineno-10-48">48</a></span>
+<span class="normal"><a href="#__codelineno-10-49">49</a></span>
+<span class="normal"><a href="#__codelineno-10-50">50</a></span>
+<span class="normal"><a href="#__codelineno-10-51">51</a></span>
+<span class="normal"><a href="#__codelineno-10-52">52</a></span>
+<span class="normal"><a href="#__codelineno-10-53">53</a></span>
+<span class="normal"><a href="#__codelineno-10-54">54</a></span>
+<span class="normal"><a href="#__codelineno-10-55">55</a></span>
+<span class="normal"><a href="#__codelineno-10-56">56</a></span>
+<span class="normal"><a href="#__codelineno-10-57">57</a></span>
+<span class="normal"><a href="#__codelineno-10-58">58</a></span>
+<span class="normal"><a href="#__codelineno-10-59">59</a></span>
+<span class="normal"><a href="#__codelineno-10-60">60</a></span>
+<span class="normal"><a href="#__codelineno-10-61">61</a></span>
+<span class="normal"><a href="#__codelineno-10-62">62</a></span>
+<span class="normal"><a href="#__codelineno-10-63">63</a></span>
+<span class="normal"><a href="#__codelineno-10-64">64</a></span>
+<span class="normal"><a href="#__codelineno-10-65">65</a></span>
+<span class="normal"><a href="#__codelineno-10-66">66</a></span>
+<span class="normal"><a href="#__codelineno-10-67">67</a></span>
+<span class="normal"><a href="#__codelineno-10-68">68</a></span>
+<span class="normal"><a href="#__codelineno-10-69">69</a></span>
+<span class="normal"><a href="#__codelineno-10-70">70</a></span>
+<span class="normal"><a href="#__codelineno-10-71">71</a></span>
+<span class="normal"><a href="#__codelineno-10-72">72</a></span>
+<span class="normal"><a href="#__codelineno-10-73">73</a></span>
+<span class="normal"><a href="#__codelineno-10-74">74</a></span>
+<span class="normal"><a href="#__codelineno-10-75">75</a></span>
+<span class="normal"><a href="#__codelineno-10-76">76</a></span>
+<span class="normal"><a href="#__codelineno-10-77">77</a></span>
+<span class="normal"><a href="#__codelineno-10-78">78</a></span>
+<span class="normal"><a href="#__codelineno-10-79">79</a></span>
+<span class="normal"><a href="#__codelineno-10-80">80</a></span>
+<span class="normal"><a href="#__codelineno-10-81">81</a></span>
+<span class="normal"><a href="#__codelineno-10-82">82</a></span>
+<span class="normal"><a href="#__codelineno-10-83">83</a></span>
+<span class="normal"><a href="#__codelineno-10-84">84</a></span>
+<span class="normal"><a href="#__codelineno-10-85">85</a></span>
+<span class="normal"><a href="#__codelineno-10-86">86</a></span>
+<span class="normal"><a href="#__codelineno-10-87">87</a></span>
+<span class="normal"><a href="#__codelineno-10-88">88</a></span>
+<span class="normal"><a href="#__codelineno-10-89">89</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a><span class="cm">&lt;!--</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="cm">  pom.xml van de map [examples]: het bovenliggende project (parent) van alle voorbeelden.</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4"></a><span class="cm">  Elk voorbeeld is een Maven-module: zijn eigen pom.xml wijst dit bestand aan</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5"></a><span class="cm">  als parent en erft dus alles wat hier staat. De instellingen</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6"></a><span class="cm">  die de voorbeelden delen, worden zo slechts één keer geschreven.</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7"></a><span class="cm">--&gt;</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8"></a><span class="nt">&lt;project</span><span class="w"> </span><span class="na">xmlns=</span><span class="s">"http://maven.apache.org/POM/4.0.0"</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9"></a><span class="w">         </span><span class="na">xmlns:xsi=</span><span class="s">"http://www.w3.org/2001/XMLSchema-instance"</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10"></a><span class="w">         </span><span class="na">xsi:schemaLocation=</span><span class="s">"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd"</span><span class="nt">&gt;</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11"></a><span class="w">  </span><span class="nt">&lt;modelVersion&gt;</span>4.0.0<span class="nt">&lt;/modelVersion&gt;</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12"></a>
+<a id="__codelineno-10-13" name="__codelineno-10-13"></a><span class="w">  </span><span class="cm">&lt;!-- de Spring Boot-parent: versies van alle bibliotheken, compilatie-instellingen --&gt;</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14"></a><span class="w">  </span><span class="nt">&lt;parent&gt;</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15"></a><span class="w">    </span><span class="nt">&lt;groupId&gt;</span>org.springframework.boot<span class="nt">&lt;/groupId&gt;</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16"></a><span class="w">    </span><span class="nt">&lt;artifactId&gt;</span>spring-boot-starter-parent<span class="nt">&lt;/artifactId&gt;</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17"></a><span class="w">    </span><span class="nt">&lt;version&gt;</span>4.1.1<span class="nt">&lt;/version&gt;</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18"></a><span class="w">    </span><span class="nt">&lt;relativePath/&gt;</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19"></a><span class="w">  </span><span class="nt">&lt;/parent&gt;</span>
+<a id="__codelineno-10-20" name="__codelineno-10-20"></a>
+<a id="__codelineno-10-21" name="__codelineno-10-21"></a><span class="w">  </span><span class="cm">&lt;!-- de identiteit van dit project --&gt;</span>
+<a id="__codelineno-10-22" name="__codelineno-10-22"></a><span class="w">  </span><span class="nt">&lt;groupId&gt;</span>course.springmvc<span class="nt">&lt;/groupId&gt;</span>
+<a id="__codelineno-10-23" name="__codelineno-10-23"></a><span class="w">  </span><span class="nt">&lt;artifactId&gt;</span>examples<span class="nt">&lt;/artifactId&gt;</span>
+<a id="__codelineno-10-24" name="__codelineno-10-24"></a><span class="w">  </span><span class="nt">&lt;version&gt;</span>1.0<span class="nt">&lt;/version&gt;</span>
+<a id="__codelineno-10-25" name="__codelineno-10-25"></a><span class="w">  </span><span class="cm">&lt;!-- pom: dit project produceert zelf niets, het groepeert modules --&gt;</span>
+<a id="__codelineno-10-26" name="__codelineno-10-26"></a><span class="w">  </span><span class="nt">&lt;packaging&gt;</span>pom<span class="nt">&lt;/packaging&gt;</span>
+<a id="__codelineno-10-27" name="__codelineno-10-27"></a>
+<a id="__codelineno-10-28" name="__codelineno-10-28"></a><span class="w">  </span><span class="nt">&lt;properties&gt;</span>
+<a id="__codelineno-10-29" name="__codelineno-10-29"></a><span class="w">    </span><span class="cm">&lt;!-- Java 21, LTS-versie (long-term support) --&gt;</span>
+<a id="__codelineno-10-30" name="__codelineno-10-30"></a><span class="w">    </span><span class="nt">&lt;java.version&gt;</span>21<span class="nt">&lt;/java.version&gt;</span>
+<a id="__codelineno-10-31" name="__codelineno-10-31"></a><span class="w">  </span><span class="nt">&lt;/properties&gt;</span>
+<a id="__codelineno-10-32" name="__codelineno-10-32"></a>
+<a id="__codelineno-10-33" name="__codelineno-10-33"></a><span class="w">  </span><span class="cm">&lt;!-- de modules: één per voorbeeld --&gt;</span>
+<a id="__codelineno-10-34" name="__codelineno-10-34"></a><span class="w">  </span><span class="nt">&lt;modules&gt;</span>
+<a id="__codelineno-10-35" name="__codelineno-10-35"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>01-structure<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-36" name="__codelineno-10-36"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>02-routing<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-37" name="__codelineno-10-37"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>03-responses<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-38" name="__codelineno-10-38"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>04-redirects<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-39" name="__codelineno-10-39"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>05-request-response<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-40" name="__codelineno-10-40"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>06-services<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-41" name="__codelineno-10-41"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>07-parameters<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-42" name="__codelineno-10-42"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>08-model-class<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-43" name="__codelineno-10-43"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>09-action-validation<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-44" name="__codelineno-10-44"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>10-arrays<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-45" name="__codelineno-10-45"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>11-post<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-46" name="__codelineno-10-46"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>12-custom-binding<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-47" name="__codelineno-10-47"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>13-first-view<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-48" name="__codelineno-10-48"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>14-thymeleaf<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-49" name="__codelineno-10-49"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>15-layout<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-50" name="__codelineno-10-50"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>16-helpers<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-51" name="__codelineno-10-51"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>17-get-form<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-52" name="__codelineno-10-52"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>18-fields<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-53" name="__codelineno-10-53"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>19-form-validation<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-54" name="__codelineno-10-54"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>20-prg<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-55" name="__codelineno-10-55"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>21-links-buttons<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-56" name="__codelineno-10-56"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>22-i18n<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-57" name="__codelineno-10-57"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>23-scopes<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-58" name="__codelineno-10-58"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>24-lifecycle<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-59" name="__codelineno-10-59"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>25-jwt<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-60" name="__codelineno-10-60"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>26-roles<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-61" name="__codelineno-10-61"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>27-captcha<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-62" name="__codelineno-10-62"></a><span class="w">    </span><span class="nt">&lt;module&gt;</span>28-layers<span class="nt">&lt;/module&gt;</span>
+<a id="__codelineno-10-63" name="__codelineno-10-63"></a><span class="w">  </span><span class="nt">&lt;/modules&gt;</span>
+<a id="__codelineno-10-64" name="__codelineno-10-64"></a>
+<a id="__codelineno-10-65" name="__codelineno-10-65"></a><span class="w">  </span><span class="cm">&lt;!-- de afhankelijkheden die ALLE voorbeelden delen --&gt;</span>
+<a id="__codelineno-10-66" name="__codelineno-10-66"></a><span class="w">  </span><span class="nt">&lt;dependencies&gt;</span>
+<a id="__codelineno-10-67" name="__codelineno-10-67"></a><span class="w">    </span><span class="cm">&lt;!-- Spring MVC en de Tomcat-webserver, ingebed in de applicatie --&gt;</span>
+<a id="__codelineno-10-68" name="__codelineno-10-68"></a><span class="w">    </span><span class="nt">&lt;dependency&gt;</span>
+<a id="__codelineno-10-69" name="__codelineno-10-69"></a><span class="w">      </span><span class="nt">&lt;groupId&gt;</span>org.springframework.boot<span class="nt">&lt;/groupId&gt;</span>
+<a id="__codelineno-10-70" name="__codelineno-10-70"></a><span class="w">      </span><span class="nt">&lt;artifactId&gt;</span>spring-boot-starter-webmvc<span class="nt">&lt;/artifactId&gt;</span>
+<a id="__codelineno-10-71" name="__codelineno-10-71"></a><span class="w">    </span><span class="nt">&lt;/dependency&gt;</span>
+<a id="__codelineno-10-72" name="__codelineno-10-72"></a><span class="w">    </span><span class="cm">&lt;!-- de ontwikkeltools: automatisch herstarten na een wijziging --&gt;</span>
+<a id="__codelineno-10-73" name="__codelineno-10-73"></a><span class="w">    </span><span class="nt">&lt;dependency&gt;</span>
+<a id="__codelineno-10-74" name="__codelineno-10-74"></a><span class="w">      </span><span class="nt">&lt;groupId&gt;</span>org.springframework.boot<span class="nt">&lt;/groupId&gt;</span>
+<a id="__codelineno-10-75" name="__codelineno-10-75"></a><span class="w">      </span><span class="nt">&lt;artifactId&gt;</span>spring-boot-devtools<span class="nt">&lt;/artifactId&gt;</span>
+<a id="__codelineno-10-76" name="__codelineno-10-76"></a><span class="w">      </span><span class="nt">&lt;optional&gt;</span>true<span class="nt">&lt;/optional&gt;</span>
+<a id="__codelineno-10-77" name="__codelineno-10-77"></a><span class="w">    </span><span class="nt">&lt;/dependency&gt;</span>
+<a id="__codelineno-10-78" name="__codelineno-10-78"></a><span class="w">  </span><span class="nt">&lt;/dependencies&gt;</span>
+<a id="__codelineno-10-79" name="__codelineno-10-79"></a>
+<a id="__codelineno-10-80" name="__codelineno-10-80"></a><span class="w">  </span><span class="nt">&lt;build&gt;</span>
+<a id="__codelineno-10-81" name="__codelineno-10-81"></a><span class="w">    </span><span class="nt">&lt;plugins&gt;</span>
+<a id="__codelineno-10-82" name="__codelineno-10-82"></a><span class="w">      </span><span class="cm">&lt;!-- de Spring Boot-plugin: mvnw spring-boot:run start de applicatie --&gt;</span>
+<a id="__codelineno-10-83" name="__codelineno-10-83"></a><span class="w">      </span><span class="nt">&lt;plugin&gt;</span>
+<a id="__codelineno-10-84" name="__codelineno-10-84"></a><span class="w">        </span><span class="nt">&lt;groupId&gt;</span>org.springframework.boot<span class="nt">&lt;/groupId&gt;</span>
+<a id="__codelineno-10-85" name="__codelineno-10-85"></a><span class="w">        </span><span class="nt">&lt;artifactId&gt;</span>spring-boot-maven-plugin<span class="nt">&lt;/artifactId&gt;</span>
+<a id="__codelineno-10-86" name="__codelineno-10-86"></a><span class="w">      </span><span class="nt">&lt;/plugin&gt;</span>
+<a id="__codelineno-10-87" name="__codelineno-10-87"></a><span class="w">    </span><span class="nt">&lt;/plugins&gt;</span>
+<a id="__codelineno-10-88" name="__codelineno-10-88"></a><span class="w">  </span><span class="nt">&lt;/build&gt;</span>
+<a id="__codelineno-10-89" name="__codelineno-10-89"></a><span class="nt">&lt;/project&gt;</span>
+</code></pre></div></td></tr></table></div>
+<p>Laten we dit bestand toelichten:</p>
+<ul>
+<li>Regels 14–19: het bovenliggende project erft zelf van een parent, <strong><em>[spring-boot-starter-parent]</em></strong>, versie 4.1.1. Dit project legt de versies vast van alle bibliotheken van <em>[Spring]</em> en van de bibliotheken die ze gebruiken; ze zijn gekozen om goed samen te werken. Daarom geeft geen enkele afhankelijkheid verderop een versie op. Het regelt ook de compilatie (UTF-8-codering van de broncode, versie van <em>[Java]</em>...). Het lege element <strong><em>[&lt;relativePath/&gt;]</em></strong> geeft aan dat deze parent niet in een naburige map staat, maar moet worden gezocht in de <em>[Maven]</em>-repositories;</li>
+<li>regels 22–24: de identiteit van het project: een groep (<strong><em>[groupId]</em></strong>), een naam (<strong><em>[artifactId]</em></strong>) en een versie. Modules gebruiken deze identiteit om naar hun parent te verwijzen;</li>
+<li>regel 26: een project van het type <strong><em>[pom]</em></strong> levert geen klassen of archieven op; het groepeert modules en geeft zijn instellingen aan hen door;</li>
+<li>regels 28–31: de doelversie van <em>[Java]</em>: <em>[Java]</em> 21;</li>
+<li>regels 34–63: de modules, een voor een, bijvoorbeeld de naam van hun map. Een <em>[Maven]</em>-opdracht die in de map <strong><em>[examples]</em></strong> wordt uitgevoerd, geldt voor alle modules;</li>
+<li>regels 66–78: afhankelijkheden die alle voorbeelden gemeen hebben en die elke module erft;</li>
+<li>regels 68–71: de starter <strong><em>[spring-boot-starter-webmvc]</em></strong> levert <em>[Spring MVC]</em>, de webserver <em>[Tomcat]</em>, die in de applicatie is ingebed (er hoeft geen server te worden geïnstalleerd), en de bibliotheek <em>[Jackson]</em>, die <em>[Java]</em>-objecten naar JSON converteert;</li>
+<li>regels 73–77: <em>[Spring Boot DevTools]</em>, ontwikkelhulpmiddelen: automatisch herstarten van de applicatie wanneer een klasse opnieuw is gecompileerd, uitschakelen van caches (zoals de viewcache) en uitgebreidere foutmeldingen. Deze zijn uitsluitend bedoeld voor de ontwikkeling: de plug-in <em>[Spring Boot]</em> (regels 80–88) neemt ze niet op in het uitvoerbare archief (<strong><em>[.jar]</em></strong>) dat voor productie is bedoeld, en ze worden automatisch uitgeschakeld als de applicatie wordt gestart met <strong><em>[java -jar]</em></strong>;</li>
+<li>regels 80–88: de <em>[Maven]</em>-plug-in voor <em>[Spring Boot]</em>. Deze plug-in levert de opdracht <strong><em>[spring-boot:run]</em></strong> en het aanmaken van een uitvoerbaar archief (<strong><em>[mvnw package]</em></strong>).</li>
+</ul>
+<p>Het bestand <strong><em>[pom.xml]</em></strong> van een voorbeeld is heel kort. Bijvoorbeeld <strong><em>[01-structure/pom.xml]</em></strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-11-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-11-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-11-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-11-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-11-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-11-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-11-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-11-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-11-10">10</a></span>
+<span class="normal"><a href="#__codelineno-11-11">11</a></span>
+<span class="normal"><a href="#__codelineno-11-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2"></a><span class="nt">&lt;project</span><span class="w"> </span><span class="na">xmlns=</span><span class="s">"http://maven.apache.org/POM/4.0.0"</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3"></a><span class="w">         </span><span class="na">xmlns:xsi=</span><span class="s">"http://www.w3.org/2001/XMLSchema-instance"</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4"></a><span class="w">         </span><span class="na">xsi:schemaLocation=</span><span class="s">"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd"</span><span class="nt">&gt;</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5"></a><span class="w">  </span><span class="nt">&lt;modelVersion&gt;</span>4.0.0<span class="nt">&lt;/modelVersion&gt;</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6"></a><span class="w">  </span><span class="nt">&lt;parent&gt;</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7"></a><span class="w">    </span><span class="nt">&lt;groupId&gt;</span>course.springmvc<span class="nt">&lt;/groupId&gt;</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8"></a><span class="w">    </span><span class="nt">&lt;artifactId&gt;</span>examples<span class="nt">&lt;/artifactId&gt;</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9"></a><span class="w">    </span><span class="nt">&lt;version&gt;</span>1.0<span class="nt">&lt;/version&gt;</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10"></a><span class="w">  </span><span class="nt">&lt;/parent&gt;</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11"></a><span class="w">  </span><span class="nt">&lt;artifactId&gt;</span>example01<span class="nt">&lt;/artifactId&gt;</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12"></a><span class="nt">&lt;/project&gt;</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regels 6–10: de parent: het project <strong><em>[examples]</em></strong>, aangeduid met zijn identiteit. De module erft de afhankelijkheden en instellingen ervan en, via dit project, die van <strong><em>[spring-boot-starter-parent]</em></strong>;</li>
+<li>regel 11: de naam van de module. De groep en de versie zijn die van de parent.</li>
+</ul>
+<p>Een voorbeeld dat een extra bibliotheek nodig heeft, declareert deze in zijn eigen <strong><em>[pom.xml]</em></strong>. Bijvoorbeeld <strong><em>[13-first-view/pom.xml]</em></strong>, dat de view-engine <em>[Thymeleaf]</em> gebruikt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1">1</a></span>
+<span class="normal"><a href="#__codelineno-12-2">2</a></span>
+<span class="normal"><a href="#__codelineno-12-3">3</a></span>
+<span class="normal"><a href="#__codelineno-12-4">4</a></span>
+<span class="normal"><a href="#__codelineno-12-5">5</a></span>
+<span class="normal"><a href="#__codelineno-12-6">6</a></span>
+<span class="normal"><a href="#__codelineno-12-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="w">  </span><span class="nt">&lt;dependencies&gt;</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="w">    </span><span class="cm">&lt;!-- de Thymeleaf-views --&gt;</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3"></a><span class="w">    </span><span class="nt">&lt;dependency&gt;</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4"></a><span class="w">      </span><span class="nt">&lt;groupId&gt;</span>org.springframework.boot<span class="nt">&lt;/groupId&gt;</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5"></a><span class="w">      </span><span class="nt">&lt;artifactId&gt;</span>spring-boot-starter-thymeleaf<span class="nt">&lt;/artifactId&gt;</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6"></a><span class="w">    </span><span class="nt">&lt;/dependency&gt;</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7"></a><span class="w">  </span><span class="nt">&lt;/dependencies&gt;</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Regels 3–6: een afhankelijkheid wordt aangeduid met haar groep en haar naam; de versie wordt bepaald door <strong><em>[spring-boot-starter-parent]</em></strong>.</li>
+</ul>
+<p>Het bestand <strong><em>[src/main/resources/application.properties]</em></strong> begint in alle voorbeelden op dezelfde manier:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1">1</a></span>
+<span class="normal"><a href="#__codelineno-13-2">2</a></span>
+<span class="normal"><a href="#__codelineno-13-3">3</a></span>
+<span class="normal"><a href="#__codelineno-13-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="c1"># de luisterpoort van de server (standaard 8080)</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2"></a><span class="na">server.port</span><span class="o">=</span><span class="s">5000</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3"></a><span class="c1"># de foutresponses van Spring Boot bevatten niet de call stack</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4"></a><span class="na">spring.web.error.include-stacktrace</span><span class="o">=</span><span class="s">never</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Regel 2: de luisterpoort van de server. Zonder deze regel zou <em>[Spring Boot]</em> luisteren op poort 8080; wij hebben gekozen voor poort 5000, die ook in de cursus <em>[ASP.NET Core MVC]</em> wordt gebruikt;</li>
+<li>Regel 4: wanneer een verzoek mislukt, geeft <em>[Spring Boot]</em> een foutantwoord terug (dit behandelen we in het volgende hoofdstuk). Deze instelling zorgt ervoor dat het antwoord nooit de <strong>aanroepstack</strong> bevat (de lijst met methoden die op het moment van de fout worden uitgevoerd), want die zou informatie over de code van de applicatie prijsgeven aan een aanvaller.</li>
+</ul>
+<p>Elke regel heeft de vorm <strong><em>[key=value]</em></strong>; regels die beginnen met <strong><em>[#]</em></strong> zijn commentaar. Sommige voorbeelden voegen na deze twee regels hun eigen sleutels toe.</p>
+<p>Ten slotte vinden voorbeelden die <em>[Bootstrap]</em> gebruiken dit in de map <strong><em>[common/bootstrap]</em></strong> en niet in hun eigen map: er bestaat dus maar één kopie van het bestand. Elk van deze voorbeelden heeft een configuratieklasse die deze map beschikbaar stelt onder de URL <strong><em>[/bootstrap/...]</em></strong>. Bijvoorbeeld <strong><em>[15-layout/src/main/java/example15/config/WebConfig.java]</em></strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-14-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-14-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-14-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-14-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-14-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-14-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-14-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-14-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-14-10">10</a></span>
+<span class="normal"><a href="#__codelineno-14-11">11</a></span>
+<span class="normal"><a href="#__codelineno-14-12">12</a></span>
+<span class="normal"><a href="#__codelineno-14-13">13</a></span>
+<span class="normal"><a href="#__codelineno-14-14">14</a></span>
+<span class="normal"><a href="#__codelineno-14-15">15</a></span>
+<span class="normal"><a href="#__codelineno-14-16">16</a></span>
+<span class="normal"><a href="#__codelineno-14-17">17</a></span>
+<span class="normal"><a href="#__codelineno-14-18">18</a></span>
+<span class="normal"><a href="#__codelineno-14-19">19</a></span>
+<span class="normal"><a href="#__codelineno-14-20">20</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a><span class="kn">package</span><span class="w"> </span><span class="nn">example15.config</span><span class="p">;</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2"></a>
+<a id="__codelineno-14-3" name="__codelineno-14-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.context.annotation.Configuration</span><span class="p">;</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry</span><span class="p">;</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.web.servlet.config.annotation.WebMvcConfigurer</span><span class="p">;</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6"></a>
+<a id="__codelineno-14-7" name="__codelineno-14-7"></a><span class="c1">// de configuratie van Spring MVC, aangevuld</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8"></a><span class="nd">@Configuration</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">WebConfig</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">WebMvcConfigurer</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10"></a>
+<a id="__codelineno-14-11" name="__codelineno-14-11"></a><span class="w">    </span><span class="c1">// Bootstrap, gedeeld door de voorbeelden: de map examples/common/bootstrap</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12"></a><span class="w">    </span><span class="c1">// wordt aangeboden onder de URL /bootstrap/...</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13"></a><span class="w">    </span><span class="nd">@Override</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">addResourceHandlers</span><span class="p">(</span><span class="n">ResourceHandlerRegistry</span><span class="w"> </span><span class="n">registry</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15"></a><span class="w">        </span><span class="n">registry</span><span class="p">.</span><span class="na">addResourceHandler</span><span class="p">(</span><span class="s">"/bootstrap/**"</span><span class="p">)</span>
+<a id="__codelineno-14-16" name="__codelineno-14-16"></a><span class="w">                </span><span class="c1">// "file:": een map op de schijf, relatief ten opzichte van de huidige map. Twee</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17"></a><span class="w">                </span><span class="c1">// pogingen: gestart vanuit de map van het voorbeeld, of vanuit [examples]</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18"></a><span class="w">                </span><span class="p">.</span><span class="na">addResourceLocations</span><span class="p">(</span><span class="s">"file:../common/bootstrap/"</span><span class="p">,</span><span class="w"> </span><span class="s">"file:common/bootstrap/"</span><span class="p">);</span>
+<a id="__codelineno-14-19" name="__codelineno-14-19"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-14-20" name="__codelineno-14-20"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regels 8–9: een configuratieklasse voor <em>[Spring MVC]</em> (de voorbeelden 06 en 12 leggen dit mechanisme uit);</li>
+<li>regels 14–18: de URL-bestanden die beginnen met <strong><em>[/bootstrap/]</em></strong> worden aangeboden vanuit de map <strong><em>[../common/bootstrap/]</em></strong>, relatief ten opzichte van de huidige map, dat wil zeggen de map van het voorbeeld wanneer dit wordt gestart zoals hierboven beschreven. Een pagina kan dus het stylesheet <strong><em>[/bootstrap/css/bootstrap.min.css]</em></strong> gebruiken. De tweede map, <strong><em>[common/bootstrap/]</em></strong>, wordt gebruikt wanneer de applicatie wordt gestart vanuit de map <strong><em>[examples]</em></strong> in plaats van vanuit de map van het voorbeeld.</li>
+</ul>
+<h2 id="15-inhoud-van-het-document">1.5. <span style="color: #2e74b5">Inhoud van het document</span></h2>
+<p>Het document is als volgt opgebouwd:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Hoofdstuk</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Inhoud</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Voorbeelden</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Controllers, acties en</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Van de browser naar de actie: routes, antwoorden, redirects, services en dependency injection</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">01–06</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Het model van de actie</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Aanvraagparameters: binding, conversie, validatie, POST-formulieren</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">07 tot 12</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">De view en zijn template</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Thymeleaf, template, fragmenten, formulieren, validatie, PRG</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">13 tot 21</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Internationalisering</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Een applicatie in het Frans en het Engels</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">22</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Gegevensscopes</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">applicatie, aanvraag, sessie, client</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">23</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">De levenscyclus van een aanvraag</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">servletfilters, interceptors, <i><b>[@ControllerAdvice]</b></i>, template-binding, foutpagina</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">24</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Authenticatie en autorisatie</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Spring Security, JWT in een cookie, rollen, CAPTCHA, beperking van pogingen</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">25–27</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Gelaagde architectuur</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Web / bedrijfslaag / DAO met Spring Data JPA en MySQL</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">28</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Casus</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">De applicatie RdvMedecins, bestand voor bestand toegelicht</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">-</div></td></tr></table>
+
+<p>Elk voorbeeld introduceert maar een paar nieuwe concepten en de hoofdstukken bouwen op elkaar voort: het is het best ze in volgorde te lezen. De casus put daarentegen uit <strong>alle</strong> concepten uit de voorgaande hoofdstukken: waar relevant verwijst het commentaar naar het voorbeeld waarin het concept is geïntroduceerd. De bijlagen beschrijven hoe u de hulpmiddelen installeert: <em>[JDK]</em> 21, <em>[Visual Studio Code]</em> en de extensies ervan, de Maven Wrapper, <em>[MySQL]</em> met <em>[Laragon]</em> en <em>[curl]</em>.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze tutorial, geschreven door de AI <strong>Claude</strong> van Anthropic in opdracht van <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld onder de voorwaarden van de licentie
+        <em>Creative Commons Naamsvermelding – Niet-commercieel –
+        Gelijk delen 3.0 Unported</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
